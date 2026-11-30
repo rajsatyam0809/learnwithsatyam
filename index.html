@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learn with Satyam – Science ke maze ke games (Lab Khel)</title>
+<meta name="description" content="Learn with Satyam: free science games in Hinglish. Periodic table symbol quiz, planet gravity projectile game aur reaction timer. Khelo aur seekho!">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://learnwithsatyam.in/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Learn with Satyam – Science ke maze ke games">
+<meta property="og:description" content="Free science games in Hinglish: element quiz, planet gravity game, reaction lab.">
+<meta property="og:url" content="https://learnwithsatyam.in/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#4a2fe0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f6;--ink:#10222e;--mute:#4d6371;--panel:#fff;--line:#c6d4dc;--accent:#4a2fe0;--on:#fff;--ok:#0f8a46;--bad:#c93232;--grid:rgba(16,34,46,.06);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1620;--ink:#e6f1f7;--mute:#9bb2c0;--panel:#122431;--line:#25404f;--accent:#a99cff;--on:#0b1620;--ok:#4ade80;--bad:#ff7a7a;--grid:rgba(230,241,247,.05)}}
+:root[data-theme="dark"]{--bg:#0b1620;--ink:#e6f1f7;--mute:#9bb2c0;--panel:#122431;--line:#25404f;--accent:#a99cff;--on:#0b1620;--ok:#4ade80;--bad:#ff7a7a;--grid:rgba(230,241,247,.05)}
+html{color-scheme:light dark;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(2.4rem,10vw,4rem);line-height:1;margin:24px 0 12px;font-weight:800;letter-spacing:-.03em}
+h2{font-size:1.5rem;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
+p{margin:0 0 12px}
+.lead{color:var(--mute);font-size:1.1rem;max-width:34ch}
+section{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:18px;margin-top:20px}
+.hint{color:var(--mute);font-size:.95rem}
+.bar{display:flex;justify-content:space-between;gap:8px;font-weight:600;margin:12px 0}
+button{font:inherit;font-weight:600;cursor:pointer;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:10px;padding:12px 14px;min-height:48px}
+button:hover{background:var(--ink);color:var(--bg)}
+button.go{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{font-size:1.4rem}
+.opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.q{font-size:2rem;font-weight:800;margin:8px 0 14px}
+.msg{min-height:1.6em;font-weight:600}
+canvas{width:100%;height:auto;display:block;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:8px 0}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:32px}
+.planets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.planets button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#flask{height:150px;border-radius:12px;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:800;text-align:center;padding:10px;user-select:none;cursor:pointer;background:var(--bg);transition:background .1s}
+#flask.wait{background:#e4572e;color:#fff}
+#flask.now{background:#2bd16b;color:#06210f}
+footer{margin-top:28px;color:var(--mute);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Learn with Satyam 🧪</h1>
+<p class="lead">Lab Khel: science ke teen chhote games. Khelo, seekho, aur apna score beat karo.</p>
+
+<section id="g1" aria-labelledby="t1">
+<h2 id="t1">Element ka symbol</h2>
+<p class="hint">Naam dikhega, sahi chemical symbol chuno. 10 sawaal.</p>
+<div class="bar"><span>Score: <b id="s1">0</b></span><span id="n1">Sawaal 1/10</span></div>
+<div class="q" id="q1"></div>
+<div class="opts" id="o1"></div>
+<p class="msg" id="m1"></p>
+</section>
+
+<section id="g2" aria-labelledby="t2">
+<h2 id="t2">Grah pe gola</h2>
+<p class="hint">Grah chuno, angle aur power set karo, aur gola laal target pe girao. Chand pe gravity kam hai, Jupiter pe bahut zyada!</p>
+<div class="planets" id="pl" role="group" aria-label="Grah"></div>
+<canvas id="cv" width="640" height="280" aria-label="Gola fenkne ka maidan"></canvas>
+<div class="row"><label for="ang">Angle</label><input type="range" id="ang" min="10" max="80" value="45"><b id="angv">45°</b></div>
+<div class="row"><label for="pow">Power</label><input type="range" id="pow" min="10" max="100" value="50"><b id="powv">50</b></div>
+<button class="go" id="fire">Fire!</button>
+<p class="msg" id="m2"></p>
+<div class="bar"><span>Hit: <b id="hit">0</b></span><span>Koshish: <b id="try">0</b></span></div>
+</section>
+
+<section id="g3" aria-labelledby="t3">
+<h2 id="t3">Reaction lab</h2>
+<p class="hint">Flask hara hote hi tap karo. Pehle tap kiya toh galat!</p>
+<div id="flask" role="button" tabindex="0">Start karne ke liye tap karo</div>
+<div class="bar"><span>Pichla: <b id="last">–</b></span><span>Best: <b id="best">–</b></span></div>
+</section>
+
+<footer>Chhota sa science, bada sa maza. Gravity values: Earth 9.8, Mars 3.7, Moon 1.6, Jupiter 24.8 m/s².</footer>
+</main>
+
+<script>
+/* ---------- Game 1: element symbols ---------- */
+var EL=[["Hydrogen","H"],["Helium","He"],["Carbon","C"],["Nitrogen","N"],["Oxygen","O"],["Sodium","Na"],["Iron","Fe"],["Gold","Au"],["Silver","Ag"],["Potassium","K"],["Lead","Pb"],["Mercury","Hg"],["Calcium","Ca"],["Copper","Cu"],["Tin","Sn"],["Neon","Ne"],["Chlorine","Cl"],["Sulfur","S"]];
+var order,qi,score,locked;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function newQuiz(){order=shuffle(EL).slice(0,10);qi=0;score=0;document.getElementById("s1").textContent=0;ask()}
+function ask(){
+  locked=false;var cur=order[qi];
+  document.getElementById("n1").textContent="Sawaal "+(qi+1)+"/10";
+  document.getElementById("q1").textContent=cur[0];
+  document.getElementById("m1").textContent="";
+  var wrong=shuffle(EL.filter(function(e){return e[1]!==cur[1]})).slice(0,3).map(function(e){return e[1]});
+  var opts=shuffle(wrong.concat(cur[1])),box=document.getElementById("o1");box.innerHTML="";
+  opts.forEach(function(sym){var b=document.createElement("button");b.textContent=sym;b.onclick=function(){pick(b,sym,cur[1])};box.appendChild(b)});
+}
+function pick(btn,sym,right){
+  if(locked)return;locked=true;
+  var m=document.getElementById("m1");
+  if(sym===right){score++;btn.classList.add("right");m.textContent="Sahi jawab!";document.getElementById("s1").textContent=score}
+  else{btn.classList.add("wrong");m.textContent="Galat. Sahi symbol: "+right;
+    Array.prototype.forEach.call(document.querySelectorAll("#o1 button"),function(b){if(b.textContent===right)b.classList.add("right")})}
+  setTimeout(function(){
+    qi++;
+    if(qi<10)ask();
+    else{document.getElementById("q1").textContent="Score: "+score+"/10";document.getElementById("o1").innerHTML="";
+      var again=document.createElement("button");again.className="go";again.textContent="Phir se khelo";again.onclick=newQuiz;document.getElementById("o1").appendChild(again);
+      document.getElementById("m1").textContent=score>=8?"Zabardast chemist!":score>=5?"Achha hai, aur practice karo.":"Periodic table ek baar dekh lo!"}
+  },900);
+}
+newQuiz();
+
+/* ---------- Game 2: projectile on planets ---------- */
+var PL=[["Earth",9.8],["Moon",1.6],["Mars",3.7],["Jupiter",24.8]];
+var g=9.8,target=0,W=0,hits=0,tries=0,busy=false,pbox=document.getElementById("pl");
+var cv=document.getElementById("cv"),cx=cv.getContext("2d"),CW=cv.width,CH=cv.height,GY=CH-30;
+var ang=document.getElementById("ang"),pw=document.getElementById("pow");
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+PL.forEach(function(p,i){var b=document.createElement("button");b.textContent=p[0];b.setAttribute("aria-pressed",i===0);
+  b.onclick=function(){if(busy)return;Array.prototype.forEach.call(pbox.children,function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");g=p[1];newTarget();msg("")};
+  pbox.appendChild(b)});
+function msg(t){document.getElementById("m2").textContent=t}
+function newTarget(){
+  var vmax=50;var maxR=vmax*vmax/g;
+  target=Math.round(maxR*(0.25+Math.random()*0.5));W=target*1.5;draw(null);
+}
+function X(m){return 30+m/W*(CW-60)}
+function draw(ball,trail){
+  cx.clearRect(0,0,CW,CH);
+  cx.fillStyle=css("--line");cx.fillRect(0,GY,CW,CH-GY);
+  cx.fillStyle=css("--bad");cx.fillRect(X(target)-X(target*0.06)+30,GY-6,2*(X(target*1.06)-X(target)),6);
+  cx.fillStyle=css("--ink");cx.font="14px system-ui,sans-serif";cx.fillText("Target: "+target+" m",CW-130,20);
+  cx.beginPath();cx.arc(30,GY-8,8,0,7);cx.strokeStyle=css("--mute");cx.stroke();
+  if(trail){cx.strokeStyle=css("--accent");cx.lineWidth=2;cx.setLineDash([5,5]);cx.beginPath();trail.forEach(function(p,i){i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])});cx.stroke();cx.setLineDash([]);cx.lineWidth=1}
+  if(ball){cx.fillStyle=css("--accent");cx.beginPath();cx.arc(ball[0],ball[1],8,0,7);cx.fill()}
+}
+function pxY(m){var s=(GY-20)/(W*0.5);return GY-8-m*s}
+ang.oninput=function(){document.getElementById("angv").textContent=ang.value+"°"};
+pw.oninput=function(){document.getElementById("powv").textContent=pw.value};
+document.getElementById("fire").onclick=function(){
+  if(busy)return;busy=true;tries++;document.getElementById("try").textContent=tries;msg("");
+  var v=pw.value*0.5,a=ang.value*Math.PI/180,vx=v*Math.cos(a),vy=v*Math.sin(a);
+  var T=2*vy/g,range=vx*T,trail=[],t0=null,dur=1800;
+  function step(ts){
+    if(!t0)t0=ts;var f=Math.min((ts-t0)/dur,1),t=f*T;
+    var x=vx*t,y=vy*t-0.5*g*t*t;
+    var p=[X(x),pxY(y)];trail.push(p);draw(p,trail);
+    if(f<1)requestAnimationFrame(step);
+    else{
+      busy=false;var tol=target*0.06,diff=range-target;
+      if(Math.abs(diff)<=tol){hits++;document.getElementById("hit").textContent=hits;msg("Seedha nishana! Utra "+range.toFixed(0)+" m pe.");setTimeout(newTarget,1400)}
+      else msg((diff<0?"Kam padha":"Zyada gaya")+": "+range.toFixed(0)+" m. Target "+target+" m hai.");
+    }
+  }
+  requestAnimationFrame(step);
+};
+newTarget();
+
+/* ---------- Game 3: reaction timer ---------- */
+var fl=document.getElementById("flask"),state="idle",timer=null,t0r=0,best=null;
+try{var sb=localStorage.getItem("labkhel-best");if(sb){best=+sb;document.getElementById("best").textContent=best+" ms"}}catch(e){}
+function flaskTap(){
+  if(state==="idle"){
+    state="wait";fl.className="wait";fl.textContent="Ruko… hara hone ka wait karo";
+    timer=setTimeout(function(){state="go";fl.className="now";fl.textContent="ABHI TAP KARO!";t0r=performance.now()},1500+Math.random()*2500);
+  }else if(state==="wait"){
+    clearTimeout(timer);state="idle";fl.className="";fl.textContent="Bahut jaldi! Phir se tap karo.";
+  }else if(state==="go"){
+    var ms=Math.round(performance.now()-t0r);state="idle";fl.className="";
+    fl.textContent=ms+" ms. Phir se tap karo.";document.getElementById("last").textContent=ms+" ms";
+    if(best===null||ms<best){best=ms;document.getElementById("best").textContent=ms+" ms";try{localStorage.setItem("labkhel-best",String(ms))}catch(e){}}
+  }
+}
+fl.onclick=flaskTap;
+fl.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flaskTap()}};
+</script>
+</body>
+</html>
